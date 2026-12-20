@@ -30,9 +30,9 @@
  */
 package com.mhschmieder.jgraphics.undo;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.GlobalUtilities;
 
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 import javax.swing.undo.StateEdit;
@@ -50,12 +50,13 @@ public final class UndoableActionFactory {
     private UndoableActionFactory() {
     }
 
-    public static StateEdit getUndoableActionInstance( final StateEditable editableObject,
-                                                       final String undoableActionName,
-                                                       final ClientProperties pClientProperties ) {
+    public static StateEdit getUndoableActionInstance(
+            final StateEditable editableObject,
+            final String undoableActionName,
+            final Locale userLocale ) {
         final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                pClientProperties,
                 BUNDLE_NAME,
+                userLocale,
                 false );
 
         final String presentationName
