@@ -30,7 +30,7 @@
  */
 package com.mhschmieder.jgraphics.image;
 
-import com.mhschmieder.jmath.geometry.euclidean.LightSourceDirection;
+import com.mhschmieder.jgraphics.render.LightSourceDirection;
 import com.sun.glf.goodies.DirectionalLight;
 import com.sun.glf.goodies.ElevationMap;
 import com.sun.glf.goodies.LightOp;
