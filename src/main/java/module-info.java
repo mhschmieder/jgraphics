@@ -40,7 +40,6 @@ module jgraphics {
     exports com.mhschmieder.jgraphics.undo;
     exports com.mhschmieder.jgraphics.util;
     exports com.mhschmieder.jgraphics.xml;
-    requires commons.math3;
     requires java.desktop;
     requires java.xml;
     requires jcommons;
