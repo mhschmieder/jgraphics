@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jgraphics.color;
 
-import org.apache.commons.math3.util.FastMath;
-
 /**
  * This is a utility class for methods that generate color palettes used as
  * legends for charting applications. Specifically, physics-derived palettes.
@@ -45,7 +43,7 @@ public final class PaletteUtilities {
     public static int BITS_PER_PIXEL_FOR_TRUE_COLOR = 24;
 
     // Set the minimum and maximum color intensity as an inclusive range.
-    public static int PALETTE_COLORS_DEFAULT = ( int ) FastMath.pow( 2.0d,
+    public static int PALETTE_COLORS_DEFAULT = ( int ) StrictMath.pow( 2.0d,
                                                                      BITS_PER_PIXEL_FOR_PALETTE );
     public static int PALETTE_COLORS_MAXIMUM = PALETTE_COLORS_DEFAULT - 1;
     public static int PALETTE_COLORS_MINIMUM = 0;
@@ -77,15 +75,15 @@ public final class PaletteUtilities {
         // full intensity, full intensity, decrement from full intensity to zero
         // intensity, zero intensity).
         int colorValue = ( int ) (
-                FastMath.round( 0.5d * PALETTE_COLORS_DEFAULT ) - 1 );
+                StrictMath.round( 0.5d * PALETTE_COLORS_DEFAULT ) - 1 );
         int colorIndexMinimum = 0;
         int colorIndexMaximum =
-                ( int ) FastMath.round( 0.125d * numberOfJetPaletteColors ) - 1;
+                ( int ) StrictMath.round( 0.125d * numberOfJetPaletteColors ) - 1;
         for ( int i = 0, colorIndex = colorIndexMinimum;
               colorIndex <= colorIndexMaximum;
               colorIndex++ ) {
-            colorValue = FastMath.min( PALETTE_COLORS_MAXIMUM,
-                                       ( int ) FastMath.round(
+            colorValue = StrictMath.min( PALETTE_COLORS_MAXIMUM,
+                                       ( int ) StrictMath.round(
                                                ( 0.5d * PALETTE_COLORS_DEFAULT )
                                                + ( i * colorIncrement ) ) - 1 );
             jetPalette[ colorIndex ] = colorValue;
@@ -94,7 +92,7 @@ public final class PaletteUtilities {
 
         colorValue = PALETTE_COLORS_MAXIMUM;
         colorIndexMinimum = colorIndexMaximum + 1;
-        colorIndexMaximum = ( int ) FastMath.round(
+        colorIndexMaximum = ( int ) StrictMath.round(
                 3.0d * 0.125d * numberOfJetPaletteColors ) - 1;
         for ( int colorIndex = colorIndexMinimum;
               colorIndex <= colorIndexMaximum;
@@ -104,13 +102,13 @@ public final class PaletteUtilities {
 
         colorValue = PALETTE_COLORS_MAXIMUM;
         colorIndexMinimum = colorIndexMaximum + 1;
-        colorIndexMaximum = ( int ) FastMath.round(
+        colorIndexMaximum = ( int ) StrictMath.round(
                 5.0d * 0.125d * numberOfJetPaletteColors ) - 1;
         for ( int i = 0, colorIndex = colorIndexMinimum;
               colorIndex <= colorIndexMaximum;
               colorIndex++ ) {
-            colorValue = Math.clamp(
-                    PALETTE_COLORS_MAXIMUM - ( int ) FastMath.round(
+            colorValue = StrictMath.clamp(
+                    PALETTE_COLORS_MAXIMUM - ( int ) StrictMath.round(
                             i * colorIncrement ),
                     PALETTE_COLORS_MINIMUM,
                     PALETTE_COLORS_MAXIMUM );
@@ -133,7 +131,7 @@ public final class PaletteUtilities {
         colorValue = PALETTE_COLORS_MINIMUM;
         colorIndexMinimum = 0;
         colorIndexMaximum =
-                ( int ) FastMath.round( 0.125d * numberOfJetPaletteColors ) - 1;
+                ( int ) StrictMath.round( 0.125d * numberOfJetPaletteColors ) - 1;
         for ( int colorIndex = colorIndexMinimum;
               colorIndex <= colorIndexMaximum;
               colorIndex++ ) {
@@ -142,14 +140,14 @@ public final class PaletteUtilities {
 
         colorValue = PALETTE_COLORS_MINIMUM;
         colorIndexMinimum = colorIndexMaximum + 1;
-        colorIndexMaximum = ( int ) FastMath.round(
+        colorIndexMaximum = ( int ) StrictMath.round(
                 3.0d * 0.125d * numberOfJetPaletteColors ) - 1;
         for ( int i = 0, colorIndex = colorIndexMinimum;
               colorIndex <= colorIndexMaximum;
               colorIndex++ ) {
-            colorValue = FastMath.min( PALETTE_COLORS_MAXIMUM,
+            colorValue = StrictMath.min( PALETTE_COLORS_MAXIMUM,
                                        PALETTE_COLORS_MINIMUM
-                                       + ( int ) FastMath.round(
+                                       + ( int ) StrictMath.round(
                                                i * colorIncrement ) );
             jetPalette[ colorIndex ] += ( colorValue << 8 );
             i++;
@@ -157,7 +155,7 @@ public final class PaletteUtilities {
 
         colorValue = PALETTE_COLORS_MAXIMUM;
         colorIndexMinimum = colorIndexMaximum + 1;
-        colorIndexMaximum = ( int ) FastMath.round(
+        colorIndexMaximum = ( int ) StrictMath.round(
                 5.0d * 0.125d * numberOfJetPaletteColors ) - 1;
         for ( int colorIndex = colorIndexMinimum;
               colorIndex <= colorIndexMaximum;
@@ -166,13 +164,13 @@ public final class PaletteUtilities {
         }
 
         colorIndexMinimum = colorIndexMaximum + 1;
-        colorIndexMaximum = ( int ) FastMath.round(
+        colorIndexMaximum = ( int ) StrictMath.round(
                 7.0d * 0.125d * numberOfJetPaletteColors ) - 1;
         for ( int i = 0, colorIndex = colorIndexMinimum;
               colorIndex <= colorIndexMaximum;
               colorIndex++ ) {
-            colorValue = Math.clamp(
-                    PALETTE_COLORS_MAXIMUM - ( int ) FastMath.round(
+            colorValue = StrictMath.clamp(
+                    PALETTE_COLORS_MAXIMUM - ( int ) StrictMath.round(
                             i * colorIncrement ),
                     PALETTE_COLORS_MINIMUM,
                     PALETTE_COLORS_MAXIMUM );
@@ -194,7 +192,7 @@ public final class PaletteUtilities {
         // intensity to mid-intensity)
         colorValue = PALETTE_COLORS_MINIMUM;
         colorIndexMinimum = 0;
-        colorIndexMaximum = ( int ) FastMath.round(
+        colorIndexMaximum = ( int ) StrictMath.round(
                 3.0d * 0.125d * numberOfJetPaletteColors ) - 1;
         for ( int colorIndex = colorIndexMinimum;
               colorIndex <= colorIndexMaximum;
@@ -203,13 +201,13 @@ public final class PaletteUtilities {
         }
 
         colorIndexMinimum = colorIndexMaximum + 1;
-        colorIndexMaximum = ( int ) FastMath.round(
+        colorIndexMaximum = ( int ) StrictMath.round(
                 5.0d * 0.125d * numberOfJetPaletteColors ) - 1;
         for ( int i = 0, colorIndex = colorIndexMinimum;
               colorIndex <= colorIndexMaximum;
               colorIndex++ ) {
-            colorValue = Math.clamp(
-                    PALETTE_COLORS_MINIMUM + ( int ) FastMath.round(
+            colorValue = StrictMath.clamp(
+                    PALETTE_COLORS_MINIMUM + ( int ) StrictMath.round(
                             i * colorIncrement ),
                     PALETTE_COLORS_MINIMUM,
                     PALETTE_COLORS_MAXIMUM );
@@ -219,7 +217,7 @@ public final class PaletteUtilities {
 
         colorValue = PALETTE_COLORS_MAXIMUM;
         colorIndexMinimum = colorIndexMaximum + 1;
-        colorIndexMaximum = ( int ) FastMath.round(
+        colorIndexMaximum = ( int ) StrictMath.round(
                 7.0d * 0.125d * numberOfJetPaletteColors ) - 1;
         for ( int colorIndex = colorIndexMinimum;
               colorIndex <= colorIndexMaximum;
@@ -232,8 +230,8 @@ public final class PaletteUtilities {
         for ( int i = 0, colorIndex = colorIndexMinimum;
               colorIndex <= colorIndexMaximum;
               colorIndex++ ) {
-            colorValue = Math.clamp(
-                    PALETTE_COLORS_MAXIMUM - ( int ) FastMath.round(
+            colorValue = StrictMath.clamp(
+                    PALETTE_COLORS_MAXIMUM - ( int ) StrictMath.round(
                             i * colorIncrement ),
                     PALETTE_COLORS_MINIMUM,
                     PALETTE_COLORS_MAXIMUM );

@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jgraphics.color;
 
-import org.apache.commons.math3.util.FastMath;
-
 import java.awt.Color;
 
 /**
@@ -152,9 +150,9 @@ public final class ColorUtilities {
         int g = ( pixel >> 8 ) & 0xff;
         int b = ( pixel ) & 0xff;
 
-        r = r + ( int ) FastMath.floor( ( 255 - r ) * dimDecimalPercent );
-        g = g + ( int ) FastMath.floor( ( 255 - g ) * dimDecimalPercent );
-        b = b + ( int ) FastMath.floor( ( 255 - b ) * dimDecimalPercent );
+        r = r + ( int ) StrictMath.floor( ( 255 - r ) * dimDecimalPercent );
+        g = g + ( int ) StrictMath.floor( ( 255 - g ) * dimDecimalPercent );
+        b = b + ( int ) StrictMath.floor( ( 255 - b ) * dimDecimalPercent );
 
         return ( ( r & 0xff ) << 16 ) | ( ( g & 0xff ) << 8 ) | ( b & 0xff );
     }
@@ -212,11 +210,11 @@ public final class ColorUtilities {
     private static String colorComponentToHexString( final float colorComponentPercentage ) {
         // Get the floating-point value back into integer space, from 0 to 255,
         // as that is what is needed for the hexadecimal conversion.
-        final int colorComponentValue = FastMath.round(
+        final int colorComponentValue = StrictMath.round(
                 colorComponentPercentage * 255 );
 
         // Avoid overflow beyond the allowed integer range.
-        final int colorComponentValueAdjusted = FastMath.min(
+        final int colorComponentValueAdjusted = StrictMath.min(
                 colorComponentValue,
                 255 );
 
@@ -490,7 +488,7 @@ public final class ColorUtilities {
                 0.114f * rgbBlue );
 
         // Avoid overflow beyond the allowed floating-point range.
-        return FastMath.min( grayValue, 1.0f );
+        return StrictMath.min( grayValue, 1.0f );
     }
 
     /**
@@ -646,12 +644,12 @@ public final class ColorUtilities {
                                      final float rgbBlue ) {
         // This is the standard formula for computing the CMYK Black component
         // from the maximum value of the RGB color's individual color channels.
-        final float cmykBlack = 1f - FastMath.max( FastMath.max( rgbRed,
+        final float cmykBlack = 1f - StrictMath.max( StrictMath.max( rgbRed,
                                                                  rgbGreen ),
                                                    rgbBlue );
 
         // Prevent divide-by-zero, as well as negative CMYK values.
-        final float denominator = FastMath.max( Float.MIN_NORMAL,
+        final float denominator = StrictMath.max( Float.MIN_NORMAL,
                                                 1f - cmykBlack );
 
         final float cmykCyan = 1f - ( rgbRed / denominator );

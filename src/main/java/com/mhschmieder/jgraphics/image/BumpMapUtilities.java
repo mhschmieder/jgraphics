@@ -35,7 +35,6 @@ import com.sun.glf.goodies.DirectionalLight;
 import com.sun.glf.goodies.ElevationMap;
 import com.sun.glf.goodies.LightOp;
 import com.sun.glf.goodies.LitSurface;
-import org.apache.commons.math3.util.FastMath;
 
 import java.awt.Color;
 import java.awt.image.BufferedImage;
@@ -68,9 +67,9 @@ public final class BumpMapUtilities {
         //  so many hidden dependencies on the legacy rounding, but this won't
         //  be necessary once converted to JavaFX anyway as it is
         //  floating-point.
-        final int scaledPixelX = ( int ) FastMath.floor(
+        final int scaledPixelX = ( int ) StrictMath.floor(
                 ( pixelX + 0.5d ) / renderedImageScale );
-        final int scaledPixelY = ( int ) FastMath.floor(
+        final int scaledPixelY = ( int ) StrictMath.floor(
                 ( pixelY + 0.5d ) / renderedImageScale );
         writableRaster.setDataElements( scaledPixelX, scaledPixelY, iPixel );
 

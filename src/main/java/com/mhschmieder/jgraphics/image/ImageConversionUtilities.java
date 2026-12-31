@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jgraphics.image;
 
-import org.apache.commons.math3.util.FastMath;
-
 import java.awt.Component;
 import java.awt.Graphics2D;
 import java.awt.Image;
@@ -514,24 +512,24 @@ public final class ImageConversionUtilities {
             if ( componentAspectRatio >= pixelAspectRatio ) {
                 if ( pixelWidth >= pixelHeight ) {
                     imageWidth = pixelWidth;
-                    imageHeight = ( int ) FastMath.round(
+                    imageHeight = ( int ) StrictMath.round(
                             pixelWidth / componentAspectRatio );
                 }
                 else {
-                    imageWidth = ( int ) FastMath.round(
+                    imageWidth = ( int ) StrictMath.round(
                             pixelHeight * componentAspectRatio );
                     imageHeight = pixelHeight;
                 }
             }
             else {
                 if ( pixelWidth >= pixelHeight ) {
-                    imageWidth = ( int ) FastMath.round(
+                    imageWidth = ( int ) StrictMath.round(
                             pixelHeight * componentAspectRatio );
                     imageHeight = pixelHeight;
                 }
                 else {
                     imageWidth = pixelWidth;
-                    imageHeight = ( int ) FastMath.round(
+                    imageHeight = ( int ) StrictMath.round(
                             pixelWidth / componentAspectRatio );
                 }
             }
@@ -552,9 +550,9 @@ public final class ImageConversionUtilities {
         g2.dispose();
 
         // Set up the scaled Buffered Image metrics for the Component.
-        BufferedImage scaledImage = new BufferedImage( ( int ) FastMath.round(
+        BufferedImage scaledImage = new BufferedImage( ( int ) StrictMath.round(
                 imageWidth ),
-                                                       ( int ) FastMath.round(
+                                                       ( int ) StrictMath.round(
                                                                imageHeight ),
                                                        imageType );
 

@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jgraphics.shape;
 
-import org.apache.commons.math3.util.FastMath;
-
 import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.Rectangle;
@@ -307,8 +305,8 @@ public class Polygon2D implements Shape, Cloneable, Serializable {
         // NOTE: It is safer to round than to take floor or ceil, as we might
         //  otherwise end up with a degenerate shape that is 1D vs. 2D.
         for ( int i = 0; i < npoints; i++ ) {
-            _xpoints[ i ] = FastMath.round( xpoints[ i ] );
-            _ypoints[ i ] = FastMath.round( ypoints[ i ] );
+            _xpoints[ i ] = StrictMath.round( xpoints[ i ] );
+            _ypoints[ i ] = StrictMath.round( ypoints[ i ] );
         }
 
         return new Polygon( _xpoints, _ypoints, npoints );

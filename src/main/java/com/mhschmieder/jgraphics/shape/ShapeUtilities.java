@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jgraphics.shape;
 
-import org.apache.commons.math3.util.FastMath;
-
 import java.awt.Graphics;
 import java.awt.Polygon;
 import java.awt.geom.GeneralPath;
@@ -249,7 +247,7 @@ public final class ShapeUtilities {
      */
     public static Polygon makePolygon( final List< Double > coordinates,
                                        final boolean isXMajor ) {
-        final int numberOfCoordinates = ( int ) FastMath.floor(
+        final int numberOfCoordinates = ( int ) StrictMath.floor(
                 0.5d * coordinates.size() );
         final int[] xpoints = new int[ numberOfCoordinates ];
         final int[] ypoints = new int[ numberOfCoordinates ];
@@ -260,15 +258,15 @@ public final class ShapeUtilities {
         int valueIndex = 0;
         for ( int i = 0; i < numberOfCoordinates; i++ ) {
             if ( isXMajor ) {
-                xpoints[ i ] = ( int ) FastMath.round( coordinates.get(
+                xpoints[ i ] = ( int ) StrictMath.round( coordinates.get(
                         valueIndex++ ) );
-                ypoints[ i ] = ( int ) FastMath.round( coordinates.get(
+                ypoints[ i ] = ( int ) StrictMath.round( coordinates.get(
                         valueIndex++ ) );
             }
             else {
-                ypoints[ i ] = ( int ) FastMath.round( coordinates.get(
+                ypoints[ i ] = ( int ) StrictMath.round( coordinates.get(
                         valueIndex++ ) );
-                xpoints[ i ] = ( int ) FastMath.round( coordinates.get(
+                xpoints[ i ] = ( int ) StrictMath.round( coordinates.get(
                         valueIndex++ ) );
             }
         }
@@ -289,7 +287,7 @@ public final class ShapeUtilities {
      */
     public static Polygon2D makePolygon2D( final List< Double > coordinates,
                                            final boolean isXMajor ) {
-        final int numberOfCoordinates = ( int ) FastMath.floor(
+        final int numberOfCoordinates = ( int ) StrictMath.floor(
                 0.5d * coordinates.size() );
         final float[] xpoints = new float[ numberOfCoordinates ];
         final float[] ypoints = new float[ numberOfCoordinates ];
@@ -318,7 +316,7 @@ public final class ShapeUtilities {
                                            final float[] ypoints,
                                            final List< Double > coordinates,
                                            final boolean isXMajor ) {
-        final int numberOfCoordinates = ( int ) FastMath.floor(
+        final int numberOfCoordinates = ( int ) StrictMath.floor(
                 0.5d * coordinates.size() );
 
         // NOTE: Polygons self-close in AWT; no need to repeat the first point.
@@ -354,7 +352,7 @@ public final class ShapeUtilities {
     public static void updatePolygon2D( final Polygon2D polygon,
                                         final List< Double > coordinates,
                                         final boolean isXMajor ) {
-        final int numberOfCoordinates = ( int ) FastMath.floor(
+        final int numberOfCoordinates = ( int ) StrictMath.floor(
                 0.5d * coordinates.size() );
         polygon.xpoints = new float[ numberOfCoordinates ];
         polygon.ypoints = new float[ numberOfCoordinates ];

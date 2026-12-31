@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jgraphics.render;
 
-import org.apache.commons.math3.util.FastMath;
-
 import java.awt.BasicStroke;
 import java.awt.RenderingHints;
 
@@ -71,7 +69,7 @@ public final class HighlightStroke extends BasicStroke {
      *                    line width to use for highlighting
      */
     public HighlightStroke( final BasicStroke basicStroke ) {
-        super( FastMath.max( basicStroke.getLineWidth(), 1.01f ),
+        super( StrictMath.max( basicStroke.getLineWidth(), 1.01f ),
                BasicStroke.CAP_BUTT,
                BasicStroke.JOIN_MITER,
                basicStroke.getMiterLimit(),

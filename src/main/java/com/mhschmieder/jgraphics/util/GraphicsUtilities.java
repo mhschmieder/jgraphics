@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jgraphics.util;
 
-import org.apache.commons.math3.util.FastMath;
-
 import java.awt.Graphics2D;
 import java.awt.GraphicsConfiguration;
 import java.awt.GraphicsDevice;
@@ -110,7 +108,7 @@ public final class GraphicsUtilities {
         // distorting (stretching) of either dimension.
         final float scaleWidth = destinationWidth / sourceWidth;
         final float scaleHeight = destinationHeight / sourceHeight;
-        float scaleFactor = FastMath.min( scaleHeight, scaleWidth );
+        float scaleFactor = StrictMath.min( scaleHeight, scaleWidth );
 
         // Calculate new dimensions based on the most inclusive scale factor.
         final float newWidth = sourceWidth * scaleFactor;
@@ -165,8 +163,8 @@ public final class GraphicsUtilities {
                                                           final double destinationWidth,
                                                           final double destinationHeight ) {
         // Calculate the source dimensions from the original mix/max values.
-        final double sourceWidth = FastMath.abs( sourceMaxX - sourceMinX );
-        final double sourceHeight = FastMath.abs( sourceMaxY - sourceMinY );
+        final double sourceWidth = StrictMath.abs( sourceMaxX - sourceMinX );
+        final double sourceHeight = StrictMath.abs( sourceMaxY - sourceMinY );
 
         // Calculate the scale factor of the source layout to the destination,
         // in such a way that neither dimension is clipped nor distorted.
@@ -231,7 +229,7 @@ public final class GraphicsUtilities {
         // distorting (stretching) of either dimension.
         final double scaleWidth = destinationWidth / sourceWidth;
         final double scaleHeight = destinationHeight / sourceHeight;
-        double scaleFactor = FastMath.min( scaleHeight, scaleWidth );
+        double scaleFactor = StrictMath.min( scaleHeight, scaleWidth );
 
         // Calculate new dimensions based on the most inclusive scale factor.
         final double newWidth = sourceWidth * scaleFactor;
