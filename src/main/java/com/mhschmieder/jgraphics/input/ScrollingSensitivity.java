@@ -45,10 +45,11 @@ public enum ScrollingSensitivity {
     MEDIUM,
     FINE;
 
-    public static ScrollingSensitivity canonicalValueOf( final String canonicalScrollingSensitivity ) {
+    public static ScrollingSensitivity canonicalValueOf(
+            final String canonicalScrollingSensitivity ) {
         return ( canonicalScrollingSensitivity != null )
-               ?
-               valueOf( canonicalScrollingSensitivity.toUpperCase( Locale.ENGLISH ) )
+               ? valueOf( canonicalScrollingSensitivity.toUpperCase(
+                       Locale.ROOT ) )
                : defaultValue();
     }
 
@@ -57,6 +58,6 @@ public enum ScrollingSensitivity {
     }
 
     public final String toCanonicalString() {
-        return toString().toLowerCase( Locale.ENGLISH );
+        return toString().toLowerCase( Locale.ROOT );
     }
 }

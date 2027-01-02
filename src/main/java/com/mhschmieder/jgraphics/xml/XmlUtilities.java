@@ -236,18 +236,18 @@ public class XmlUtilities {
                                             final String jarRelativeXsltFilename ) {
         final StringBuilder fileContent = new StringBuilder( 1024 );
 
-        final String fileName = file.getName();
-        final String fileNameCaseInsensitive
-                = fileName.toLowerCase( Locale.ENGLISH );
-        if ( FilenameUtils.isExtension( fileNameCaseInsensitive, "xml" ) ) {
+        final String filename = file.getName();
+        final String filenameLowerCase = filename.toLowerCase( Locale.ROOT );
+        if ( FilenameUtils.isExtension( filenameLowerCase, "xml" ) ) {
             // Load the XML file into an in-memory string builder.
-            final boolean fileOpened = IoUtilities.loadIntoStringBuilder( file,
-                                                                          fileContent );
+            final boolean fileOpened = IoUtilities.loadIntoStringBuilder(
+                    file,
+                    fileContent );
             if ( !fileOpened ) {
                 return false;
             }
         }
-        else if ( FilenameUtils.isExtension( fileNameCaseInsensitive,
+        else if ( FilenameUtils.isExtension( filenameLowerCase,
                                              "zip" ) ) {
             // Load the XML data from a ZIP file. Send the file vs. a
             // ZipInputStream, due to the need to cycle twice, and due to

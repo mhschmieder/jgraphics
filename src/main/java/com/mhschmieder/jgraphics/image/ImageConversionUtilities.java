@@ -233,27 +233,26 @@ public final class ImageConversionUtilities {
         // final int imageType = bufferedImage.getType();
         // if ( imageType == BufferedImage.TYPE_4BYTE_ABGR ) {
         final ColorConvertOp op = new ColorConvertOp( null );
-        final String imageFormatNameCaseInsensitive
-                = imageFormatName.toLowerCase( Locale.ENGLISH );
-        switch ( imageFormatNameCaseInsensitive ) {
-            case "jpg":
-            case "bmp":
+        final String imageFormatNameLowerCase
+                = imageFormatName.toLowerCase( Locale.ROOT );
+        switch ( imageFormatNameLowerCase ) {
+            case "jpg", "bmp" -> {
                 // Make a Component Color Image.
-                convertedImage = new BufferedImage( bufferedImage.getWidth(),
-                                                    bufferedImage.getHeight(),
-                                                    BufferedImage.TYPE_3BYTE_BGR );
+                convertedImage = new BufferedImage(
+                        bufferedImage.getWidth(),
+                        bufferedImage.getHeight(),
+                        BufferedImage.TYPE_3BYTE_BGR );
                 op.filter( bufferedImage, convertedImage );
-                break;
-            case "tiff":
-            case "tif":
+            }
+            case "tiff", "tif" -> {
                 // Make a Direct Color Image.
-                convertedImage = new BufferedImage( bufferedImage.getWidth(),
-                                                    bufferedImage.getHeight(),
-                                                    BufferedImage.TYPE_INT_RGB );
+                convertedImage = new BufferedImage(
+                        bufferedImage.getWidth(),
+                        bufferedImage.getHeight(),
+                        BufferedImage.TYPE_INT_RGB );
                 op.filter( bufferedImage, convertedImage );
-                break;
-            default:
-                break;
+            }
+            default -> {}
         }
         // }
 
@@ -347,16 +346,12 @@ public final class ImageConversionUtilities {
         }
 
         // Create a Buffered Image based on rasterization of the component.
-        final String imageFormatNameCaseInsensitive
-                = imageFormatName.toLowerCase( Locale.ENGLISH );
+        final String imageFormatNameLowerCase
+                = imageFormatName.toLowerCase( Locale.ROOT );
         int imageType = BufferedImage.TYPE_INT_RGB;
-        switch ( imageFormatNameCaseInsensitive ) {
-            case "wbm":
-            case "wbmp":
-                imageType = BufferedImage.TYPE_BYTE_BINARY;
-                break;
-            default:
-                break;
+        switch ( imageFormatNameLowerCase ) {
+            case "wbm", "wbmp" -> imageType = BufferedImage.TYPE_BYTE_BINARY;
+            default -> {}
         }
         final BufferedImage bufferedImage = renderComponent( component,
                                                              pixelWidth,
@@ -372,7 +367,7 @@ public final class ImageConversionUtilities {
         // It is uncertain whether Java supports 100% compression, or just the
         // listed 5%, 75% and 95% levels; may need to switch to default writer?
         boolean handleCompressionQuality = false;
-        switch ( imageFormatNameCaseInsensitive ) {
+        switch ( imageFormatNameLowerCase ) {
             case "jpg":
             case "jpeg":
             case "jpe":
@@ -417,7 +412,7 @@ public final class ImageConversionUtilities {
                     // no need for Locale and can set it to null via defaults.
                     final ImageWriteParam imageWriteParam
                             = imageWriter.getDefaultWriteParam();
-                    switch ( imageFormatNameCaseInsensitive ) {
+                    switch ( imageFormatNameLowerCase ) {
                         case "jpg":
                         case "jpeg":
                         case "jpe":

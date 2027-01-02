@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jgraphics.undo;
 
-import com.mhschmieder.jcommons.util.GlobalUtilities;
-
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -54,10 +52,8 @@ public final class UndoableActionFactory {
             final StateEditable editableObject,
             final String undoableActionName,
             final Locale userLocale ) {
-        final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                BUNDLE_NAME,
-                userLocale,
-                false );
+        final ResourceBundle resourceBundle = ResourceBundle.getBundle(
+                BUNDLE_NAME );
 
         final String presentationName
                 = UndoableActionUtilities.getUndoableActionPresentationName(

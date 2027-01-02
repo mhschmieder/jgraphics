@@ -65,10 +65,11 @@ public enum DrawMode {
      * @return The Draw Mode that corresponds to the canonical string
      * @since 1.0
      */
-    public static DrawMode fromCanonicalString( final String drawModeCanonicalString ) {
+    public static DrawMode fromCanonicalString(
+            final String drawModeCanonicalString ) {
         return ( drawModeCanonicalString != null )
                ?
-               valueOf( drawModeCanonicalString.toUpperCase( Locale.ENGLISH ) )
+               valueOf( drawModeCanonicalString.toUpperCase( Locale.ROOT ) )
                : defaultValue();
     }
 
@@ -96,6 +97,6 @@ public enum DrawMode {
      * @since 1.0
      */
     public final String toCanonicalString() {
-        return toString().toLowerCase( Locale.ENGLISH );
+        return toString().toLowerCase( Locale.ROOT );
     }
 }
